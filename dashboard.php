@@ -451,26 +451,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     <aside class="sidebar d-flex flex-column" style="height: 100vh; position: fixed;">
         <div class="sidebar-brand">
             <div class="logo-icon bg-white">
-                <?php if($current_user['school_logo']): ?>
-                    <img src="<?= htmlspecialchars($current_user['school_logo']) ?>" style="width: 100%; height: 100%; object-fit: contain;">
-                <?php else: ?>
-                    <img src="favicon.png" style="width: 100%; height: 100%; object-fit: contain;">
-                <?php endif; ?>
+                <img src="favicon.png" style="width: 100%; height: 100%; object-fit: contain;">
             </div>
             <span class="logo-text">RollCall.cm</span>
         </div>
 
         <ul class="sidebar-menu flex-grow-1 overflow-y-auto">
-            <?php $view = $_GET['view'] ?? 'overview'; ?>
+            <?php 
+            $view = $_GET['view'] ?? 'overview'; 
+            // Anti-delay Aliasing: Ensure instant resolution for legacy/alternate links
+            if ($view === 'main') $view = 'overview';
+            if ($view === 'classrooms') $view = 'classes';
+            if ($view === 'id_cards') $view = 'id-cards';
+            ?>
             <li><div class="menu-label">Academic Management</div></li>
-            <li><a href="?view=main" class="menu-item <?= $view === 'main' ? 'active' : '' ?>"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a></li>
-            <li><a href="?view=classrooms" class="menu-item <?= $view === 'classrooms' ? 'active' : '' ?>"><i class="bi bi-houses-fill"></i><span>Classrooms</span></a></li>
+            <li><a href="?view=overview" class="menu-item <?= $view === 'overview' ? 'active' : '' ?>"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a></li>
+            <li><a href="?view=classes" class="menu-item <?= $view === 'classes' ? 'active' : '' ?>"><i class="bi bi-houses-fill"></i><span>Classrooms</span></a></li>
             <li><a href="?view=subjects" class="menu-item <?= $view === 'subjects' ? 'active' : '' ?>"><i class="bi bi-journal-check"></i><span>Subjects</span></a></li>
             
             <li><div class="menu-label">Staff & Students</div></li>
             <li><a href="?view=students" class="menu-item <?= $view === 'students' ? 'active' : '' ?>"><i class="bi bi-people-fill"></i><span>Students</span></a></li>
             <li><a href="?view=teachers" class="menu-item <?= $view === 'teachers' ? 'active' : '' ?>"><i class="bi bi-person-video3"></i><span>Teachers</span></a></li>
-            <li><a href="?view=id_cards" class="menu-item <?= $view === 'id_cards' ? 'active' : '' ?>"><i class="bi bi-qr-code-scan"></i><span>ID Cards</span></a></li>
+            <li><a href="?view=id-cards" class="menu-item <?= $view === 'id-cards' ? 'active' : '' ?>"><i class="bi bi-qr-code-scan"></i><span>ID Cards</span></a></li>
 
             <li><div class="menu-label">Notifications</div></li>
             <li><a href="messages.php" class="menu-item position-relative"><i class="bi bi-chat-right-text-fill"></i><span>Messages</span><span id="sidebar-msg-badge" style="display:none; position:absolute; right:15px; top:50%; transform:translateY(-50%); background:#ef4444; color:white; border-radius:9px; font-size:0.6rem; font-weight:700; min-width:18px; height:18px; align-items:center; justify-content:center; border:2px solid var(--sidebar-bg); padding:0 4px;"></span></a></li>
