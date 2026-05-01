@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Student ID Card Print</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f0f0f0;
+        }
+        .id-card {
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .card-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        .card-body {
+            padding: 25px;
+            text-align: center;
+        }
+        .placeholder-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        .name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .class {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .qr-code {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        @media print {
+            body { background: white; }
+            .id-card { box-shadow: none; }
+            .no-print { display: none; }
+        }
+        .no-print {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="id-card">
+            <div class="card-header">
+                <h3>RollCall Attendance System</h3>
+                <p style="margin: 5px 0 0 0;">Student ID Card</p>
+            </div>
+            <div class="card-body">
+                <div class="placeholder-photo">👤</div>
+                <div class="name">John Doe</div>
+                <div class="class">Form 6A</div>
+                <div class="qr-code" id="qrcode"></div>
+                <p style="font-size: 0.85rem; color: #999; margin-top: 10px;">Scan this QR code during attendance</p>
+            </div>
+            <div class="footer">
+                School Year 2024-2025
+            </div>
+        </div>
+        <div class="no-print">
+            <button onclick="window.print()" style="padding: 10px 30px; font-size: 16px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; margin-top: 20px;">
+                🖨️ Print ID Card
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // Generate QR code with test data
+        const qrData = JSON.stringify({
+            student_id: 1,
+            registration_number: 'STU-2024-001',
+            name: 'John Doe'
+        });
+
+        const qrContainer = document.getElementById("qrcode");
+        new QRCode(qrContainer, {
+            text: qrData,
+            width: 200,
+            height: 200,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        // Center and clean up QR code
+        qrContainer.style.display = "flex";
+        qrContainer.style.justifyContent = "center";
+        qrContainer.style.alignItems = "center";
+        
+        setTimeout(() => {
+            const img = qrContainer.querySelector("img");
+            if (img) img.remove();
+            const canvas = qrContainer.querySelector("canvas");
+            if (canvas) {
+                canvas.style.display = "block";
+                canvas.style.margin = "0 auto";
+            }
+        }, 100);
+    </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Allow access to reports
+Order Allow,Deny
+Allow from all

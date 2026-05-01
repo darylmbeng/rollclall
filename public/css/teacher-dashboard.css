@@ -1,0 +1,89 @@
+:root {
+    --primary: #2563eb;
+    --navy: #0f172a;
+    --greylish-white: #f1f5f9;
+}
+
+body {
+    background-color: var(--greylish-white);
+}
+
+.period-card {
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.period-card.active {
+    border-color: #059669;
+    background: #f0fdf4;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
+}
+
+.stat-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+    background: white;
+    padding: 1.5rem;
+}
+
+.stat-card h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--navy);
+}
+
+.class-item, .subject-item {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+    transition: all 0.2s ease;
+}
+
+.class-item:hover, .subject-item:hover {
+    background: var(--greylish-white);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+.attendance-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+}
+
+.attendance-item.present {
+    background: #f0fdf4;
+    border-color: #8bf0b2;
+}
+
+.attendance-item.absent {
+    background: #fef2f2;
+    border-color: #fee2e2;
+}
+
+.report-card {
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+}
+
+#qr-video {
+    border-radius: 12px;
+    border: 2px solid var(--navy);
+}

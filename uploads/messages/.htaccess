@@ -1,0 +1,12 @@
+# Block all PHP/script execution in this directory
+php_flag engine off
+Options -ExecCGI -Indexes
+RemoveHandler .php .php3 .php4 .php5 .phtml .pl .py .jsp .asp .sh .cgi
+AddType text/plain .php .php3 .php4 .php5 .phtml .pl .py .sh .cgi
+
+# Deny direct access to files via browser (optional: serve via PHP only)
+# If you want files to be directly downloadable via URL, comment out the next 3 lines:
+# <FilesMatch ".*">
+#   Order Allow,Deny
+#   Deny from all
+# </FilesMatch>

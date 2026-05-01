@@ -1,0 +1,293 @@
+/* Premium Auth Styles - The "Nice" Version */
+:root {
+    --primary: #2563eb;
+    --primary-soft: rgba(37, 99, 235, 0.08);
+    --secondary: #64748b;
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --greylish-white: #f1f5f9;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --radius-lg: 1.25rem;
+    --radius-md: 0.875rem;
+    --shadow-premium: 0 40px 80px -20px rgba(0, 0, 0, 0.15);
+    /* Custom Scrollbar Tokens */
+    --sb-thumb: #cbd5e1;
+    --sb-bg: #f8fafc;
+}
+
+body {
+    background-color: var(--greylish-white);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-premium);
+    display: flex;
+    overflow: hidden;
+    min-height: 650px;
+}
+
+/* Sidebar Visual */
+.auth-sidebar {
+    width: 35%;
+    background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-sidebar::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: var(--primary);
+    filter: blur(80px);
+    opacity: 0.15;
+}
+
+.sidebar-logo {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-logo i { color: var(--primary); font-size: 2.25rem; }
+
+.sidebar-logo img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.sidebar-content h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-content p {
+    color: var(--secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Main Form Area */
+.auth-main {
+    flex: 1;
+    padding: 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tabs */
+.auth-tabs {
+    display: flex;
+    background: var(--greylish-white);
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 3.5rem;
+    width: fit-content;
+    border: 1px solid var(--border);
+}
+
+.auth-tab {
+    padding: 0.75rem 2rem;
+    border-radius: 0.625rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--secondary);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-tab.active {
+    background: var(--white);
+    color: var(--primary);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Styling */
+.form-section-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--secondary);
+    margin: 3.5rem 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.form-section-title.mt-0 {
+    margin-top: 0 !important;
+}
+
+.form-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.form-control, .form-select {
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+    transition: all 0.2s;
+    background: #fcfdfe;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    outline: none;
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+/* Premium Scroll Area for Long Forms */
+.auth-scroll-area {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 1.25rem;
+    margin-right: -1.25rem; /* Offset for scrollbar position */
+}
+
+.auth-scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.auth-scroll-area::-webkit-scrollbar-track {
+    background: var(--sb-bg);
+}
+
+.auth-scroll-area::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb);
+    border-radius: 10px;
+}
+
+.auth-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Modern Password Toggle */
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--secondary);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.password-toggle-btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.password-toggle-btn i {
+    font-size: 1.25rem;
+}
+
+/* Submit Button */
+.btn-submit {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+}
+
+.btn-submit:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.3);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .auth-wrapper {
+        flex-direction: column;
+        max-width: 600px;
+    }
+    .auth-sidebar {
+        width: 100%;
+        padding: 2.5rem;
+    }
+    .auth-main {
+        padding: 2.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    body { padding: 1rem; }
+    .form-grid { grid-template-columns: 1fr; }
+}
